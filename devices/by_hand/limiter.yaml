@@ -1,0 +1,16 @@
+LIM-1:
+  - {title: 1 km/h too fast, steps: [{set: {active: "on", speed: 101}, wait_ms: 200, expect: {limiting: "on"}}]}
+  - {title: Exactly the set speed, steps: [{set: {active: "on", speed: 100}, wait_ms: 500, expect: {limiting: "off"}}]}
+LIM-2:
+  - {title: Switched off while limiting, steps: [{set: {active: "on", speed: 150}, wait_ms: 500, expect: {limiting: "on"}}, {set: {active: "off"}, wait_ms: 200, expect: {limiting: "off"}}]}
+  - {title: Limiter off, steps: [{set: {active: "off", speed: 150}, wait_ms: 500, expect: {limiting: "off"}}]}
+LIM-3:
+  - {title: Pedal 96 %, steps: [{set: {active: "on", speed: 105}, wait_ms: 500, expect: {limiting: "on"}}, {set: {pedal: 96}, wait_ms: 200, expect: {limiting: "off"}}]}
+  - {title: Pedal 95 %, steps: [{set: {active: "on", speed: 105, pedal: 95}, wait_ms: 500, expect: {limiting: "on"}}]}
+LIM-4:
+  - {title: 11 km/h too fast, steps: [{set: {active: "on", speed: 111}, wait_ms: 1900, expect: {warning: "off"}}, {set: {}, wait_ms: 600, expect: {warning: "on"}}]}
+  - {title: 10 km/h too fast, steps: [{set: {active: "on", speed: 110}, wait_ms: 5000, expect: {warning: "off"}}]}
+  - {title: No warning when off, steps: [{set: {active: "off", speed: 150}, wait_ms: 5000, expect: {warning: "off"}}]}
+LIM-5:
+  - {title: Set speed 29, steps: [{set: {active: "on", set_speed: 29, speed: 50}, wait_ms: 500, expect: {limiting: "off"}}]}
+  - {title: Set speed 30, steps: [{set: {active: "on", set_speed: 30, speed: 50}, wait_ms: 500, expect: {limiting: "on"}}]}

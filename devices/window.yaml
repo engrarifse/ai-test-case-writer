@@ -1,0 +1,18 @@
+title: Electric window
+about: A car window with a motor. The car is invented.
+inputs:
+  ignition: {values: ["on", "off"], start: "on", text: ignition of the car}
+  button: {values: [none, up, down], start: none, text: what the driver presses}
+  child_lock: {values: ["on", "off"], start: "off", text: child lock}
+  force: {unit: N, min: 0, max: 300, start: 0, text: force that blocks the window}
+  position: {unit: "%", min: 0, max: 100, start: 50, text: "position of the window, 100 is closed"}
+outputs:
+  motor: {values: [up, down, stop], text: direction of the motor}
+requirements:
+  WIN-1: When the ignition is on and the driver holds the button up, the motor must turn up within 50 ms. When the driver holds it down, the motor must turn down within 50 ms.
+  WIN-2: If something blocks the window with more than 100 N while the motor turns up, the motor must turn down within 100 ms.
+  WIN-3: After the window was blocked, the motor must turn down for at least 1 s. It must stop after 1.5 s at the latest, even if the driver still holds the button up.
+  WIN-4: With the child lock on, the button must not start the motor, neither up nor down.
+  WIN-5: When the ignition goes off, the motor must stop within 50 ms.
+  WIN-6: When the window is closed, so at a position of 100 %, the motor must not turn up any more. It can still turn down.
+  WIN-7: The window must react quickly if a child leans out.

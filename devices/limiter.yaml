@@ -1,0 +1,17 @@
+title: Speed limiter
+about: A function that stops the car from getting faster than the driver wants. The car is invented.
+inputs:
+  active: {values: ["on", "off"], start: "off", text: switch for the limiter}
+  speed: {unit: km/h, min: 0, max: 250, start: 0, text: speed of the car}
+  set_speed: {unit: km/h, min: 0, max: 250, start: 100, text: speed that the driver has set}
+  pedal: {unit: "%", min: 0, max: 100, start: 20, text: how far the driver presses the pedal}
+outputs:
+  limiting: {values: ["on", "off"], text: the limiter holds the car back}
+  warning: {values: ["on", "off"], text: warning for the driver}
+requirements:
+  LIM-1: If the limiter is active and the car is faster than the set speed, limiting must be on within 200 ms.
+  LIM-2: If the limiter is not active, limiting must be off within 200 ms.
+  LIM-3: The driver can overrule the limiter. If he presses the pedal more than 95 %, limiting must go off within 200 ms.
+  LIM-4: If the limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s, the warning must come on, after 2.5 s at the latest.
+  LIM-5: A set speed below 30 km/h is not allowed. With such a set speed limiting must stay off.
+  LIM-6: The limiter must feel comfortable for the driver.

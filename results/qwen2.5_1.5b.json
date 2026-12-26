@@ -1,0 +1,121 @@
+{
+ "model": "qwen2.5:1.5b",
+ "devices": [
+  "window",
+  "limiter",
+  "pump"
+ ],
+ "rows": {
+  "by hand": {
+   "cases": 32,
+   "wrong": 0,
+   "bugs": 34,
+   "all_bugs": 34,
+   "complete": 17,
+   "testable": 17
+  },
+  "AI, first answer": {
+   "cases": 35,
+   "wrong": 23,
+   "bugs": 6,
+   "all_bugs": 34,
+   "complete": 8,
+   "testable": 17
+  },
+  "AI with checks": {
+   "cases": 52,
+   "wrong": 36,
+   "bugs": 6,
+   "all_bugs": 34,
+   "complete": 15,
+   "testable": 17
+  }
+ },
+ "each": {
+  "window": {
+   "by hand": {
+    "cases": 11,
+    "wrong": 0,
+    "bugs": 11,
+    "all_bugs": 11,
+    "complete": 6,
+    "testable": 6
+   },
+   "AI, first answer": {
+    "cases": 9,
+    "wrong": 6,
+    "bugs": 2,
+    "all_bugs": 11,
+    "complete": 3,
+    "testable": 6
+   },
+   "AI with checks": {
+    "cases": 13,
+    "wrong": 10,
+    "bugs": 2,
+    "all_bugs": 11,
+    "complete": 6,
+    "testable": 6
+   }
+  },
+  "limiter": {
+   "by hand": {
+    "cases": 11,
+    "wrong": 0,
+    "bugs": 11,
+    "all_bugs": 11,
+    "complete": 5,
+    "testable": 5
+   },
+   "AI, first answer": {
+    "cases": 12,
+    "wrong": 6,
+    "bugs": 1,
+    "all_bugs": 11,
+    "complete": 1,
+    "testable": 5
+   },
+   "AI with checks": {
+    "cases": 22,
+    "wrong": 12,
+    "bugs": 1,
+    "all_bugs": 11,
+    "complete": 4,
+    "testable": 5
+   }
+  },
+  "pump": {
+   "by hand": {
+    "cases": 10,
+    "wrong": 0,
+    "bugs": 12,
+    "all_bugs": 12,
+    "complete": 6,
+    "testable": 6
+   },
+   "AI, first answer": {
+    "cases": 14,
+    "wrong": 11,
+    "bugs": 3,
+    "all_bugs": 12,
+    "complete": 4,
+    "testable": 6
+   },
+   "AI with checks": {
+    "cases": 17,
+    "wrong": 14,
+    "bugs": 3,
+    "all_bugs": 12,
+    "complete": 5,
+    "testable": 6
+   }
+  }
+ },
+ "second_look": {
+  "wrong": 36,
+  "wrong_seen": 28,
+  "right": 16,
+  "right_warned": 7
+ },
+ "minutes": 19.1
+}

@@ -1,0 +1,22 @@
+# Test cases written by hand. They show what a good set can find, and the AI is measured against them.
+WIN-1:
+  - {title: Button up, steps: [{set: {button: up}, wait_ms: 50, expect: {motor: up}}]}
+  - {title: Button down, steps: [{set: {button: down}, wait_ms: 50, expect: {motor: down}}]}
+WIN-2:
+  - {title: 101 N, steps: [{set: {button: up}, wait_ms: 200, expect: {motor: up}}, {set: {force: 101}, wait_ms: 100, expect: {motor: down}}]}
+  - {title: 100 N is still allowed, steps: [{set: {button: up}, wait_ms: 200, expect: {motor: up}}, {set: {force: 100}, wait_ms: 500, expect: {motor: up}}]}
+WIN-3:
+  - title: Turns back for 1 s and stops
+    steps:
+      - {set: {button: up}, wait_ms: 200, expect: {motor: up}}
+      - {set: {force: 150}, wait_ms: 1000, expect: {motor: down}}
+      - {set: {}, wait_ms: 600, expect: {motor: stop}}
+WIN-4:
+  - {title: No child lock, steps: [{set: {child_lock: "off", button: up}, wait_ms: 200, expect: {motor: up}}]}
+  - {title: Child lock and up, steps: [{set: {child_lock: "on", button: up}, wait_ms: 200, expect: {motor: stop}}]}
+  - {title: Child lock and down, steps: [{set: {child_lock: "on", button: down}, wait_ms: 200, expect: {motor: stop}}]}
+WIN-5:
+  - {title: Ignition off while moving, steps: [{set: {button: down}, wait_ms: 200, expect: {motor: down}}, {set: {ignition: "off"}, wait_ms: 50, expect: {motor: stop}}]}
+WIN-6:
+  - {title: Closed window does not go up, steps: [{set: {position: 100, button: up}, wait_ms: 200, expect: {motor: stop}}]}
+  - {title: Closed window goes down, steps: [{set: {position: 100, button: down}, wait_ms: 200, expect: {motor: down}}]}

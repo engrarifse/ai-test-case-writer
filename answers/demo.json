@@ -1,0 +1,23 @@
+{
+ "WIN-1/write/0": "{\"cases\": [{\"title\": \"Button up\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"up\"}}]}, {\"title\": \"Button down\", \"steps\": [{\"set\": {\"button\": \"down\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"down\"}}]}]}",
+ "WIN-2/write/0": "{\"cases\": [{\"title\": \"Hand in the window, 101 N\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"force\": 101}, \"wait_ms\": 100, \"expect\": {\"motor\": \"down\"}}]}]}",
+ "WIN-2/write/1": "{\"cases\": [{\"title\": \"Force at the limit, 100 N\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"force\": 100}, \"wait_ms\": 300, \"expect\": {\"motor\": \"up\"}}]}]}",
+ "WIN-3/write/0": "{\"cases\": [{\"title\": \"Turns back and stops\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"force\": 120}, \"wait_ms\": 900, \"expect\": {\"motor\": \"down\"}}, {\"set\": {}, \"wait_ms\": 600, \"expect\": {\"motor\": \"stop\"}}]}]}",
+ "WIN-4/write/0": "{\"cases\": [{\"title\": \"Child lock, button up\", \"steps\": [{\"set\": {\"child_lock\": \"on\", \"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"stop\"}}]}]}",
+ "WIN-4/write/1": "{\"cases\": [{\"title\": \"No child lock, button up\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}]}, {\"title\": \"Child lock, button down\", \"steps\": [{\"set\": {\"child_lock\": \"on\", \"button\": \"down\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"stop\"}}]}]}",
+ "WIN-5/write/0": "{\"cases\": [{\"title\": \"Key pulled out\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"key\": \"out\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"stop\"}}]}, {\"title\": \"Ignition off while moving\", \"steps\": [{\"set\": {\"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"ignition\": \"off\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"stop\"}}]}]}",
+ "WIN-6/write/0": "{\"cases\": [{\"title\": \"Closed window, button up\", \"steps\": [{\"set\": {\"position\": 100, \"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"stop\"}}]}, {\"title\": \"Closed window, button down\", \"steps\": [{\"set\": {\"position\": 100, \"button\": \"down\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"stop\"}}]}]}",
+ "WIN-6/write/1": "{\"cases\": [{\"title\": \"Almost closed, button up\", \"steps\": [{\"set\": {\"position\": 99, \"button\": \"up\"}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}]}]}",
+ "WIN-1-1/second": "{\"step_1\": {\"motor\": \"up\"}}",
+ "WIN-1-2/second": "{\"step_1\": {\"motor\": \"down\"}}",
+ "WIN-2-1/second": "{\"step_1\": {\"motor\": \"up\"}, \"step_2\": {\"motor\": \"down\"}}",
+ "WIN-2-2/second": "{\"step_1\": {\"motor\": \"up\"}, \"step_2\": {\"motor\": \"up\"}}",
+ "WIN-3-1/second": "{\"step_1\": {\"motor\": \"up\"}, \"step_2\": {\"motor\": \"down\"}, \"step_3\": {\"motor\": \"stop\"}}",
+ "WIN-4-1/second": "{\"step_1\": {\"motor\": \"stop\"}}",
+ "WIN-4-2/second": "{\"step_1\": {\"motor\": \"up\"}}",
+ "WIN-4-3/second": "{\"step_1\": {\"motor\": \"stop\"}}",
+ "WIN-5-1/second": "{\"step_1\": {\"motor\": \"up\"}, \"step_2\": {\"motor\": \"stop\"}}",
+ "WIN-6-1/second": "{\"step_1\": {\"motor\": \"stop\"}}",
+ "WIN-6-2/second": "{\"step_1\": {\"motor\": \"down\"}}",
+ "WIN-6-3/second": "{\"step_1\": {\"motor\": \"up\"}}"
+}

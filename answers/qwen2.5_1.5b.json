@@ -1,0 +1,326 @@
+{
+ "WIN-1/write/0/e7f498c690c9": {
+  "answer": "{\"cases\": [{\"title\": \"Driver holds button up, motor turns up\", \"steps\": [{\"set\": {\"ignition\": \"on\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"button\": \"up\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"up\"}}]}, {\"title\": \"Driver holds button down, motor turns down\", \"steps\": [{\"set\": {\"ignition\": \"on\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"down\"}}, {\"set\": {\"button\": \"down\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"down\"}}]}]}",
+  "seconds": 30.6
+ },
+ "WIN-1-1/second/b2a754e4586b": {
+  "answer": "{\n  \"reason\": \"The driver pressed the button up, which is a valid input.\",\n  \"step_1\": {\n    \"motor\": \"up\"\n  },\n  \"step_2\": {\n    \"motor\": \"up\"\n  }\n}",
+  "seconds": 8.5
+ },
+ "WIN-1-2/second/c6b3d17ae70b": {
+  "answer": "{\n  \"reason\": \"The driver held the button down, which is the input change.\",\n  \"step_1\": {\n    \"motor\": \"up\"\n  },\n  \"step_2\": {\n    \"motor\": \"down\"\n  }\n}",
+  "seconds": 5.2
+ },
+ "WIN-2/write/0/05ec6a796a60": {
+  "answer": "{\"cases\": [{\"title\": \"Motor turns down after force change\", \"steps\": [{\"set\": {\"force\": 100}, \"wait_ms\": 100, \"expect\": {\"motor\": \"down\"}}, {\"set\": {\"force\": 101}, \"wait_ms\": 100, \"expect\": {\"motor\": \"down\"}}]}]}",
+  "seconds": 8.0
+ },
+ "WIN-2/write/1/f82cfe5724d3": {
+  "answer": "{\"cases\": [{\"title\": \"Motor turns up after force change\", \"steps\": [{\"set\": {\"force\": 100}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"force\": 101}, \"wait_ms\": 100, \"expect\": {\"motor\": \"up\"}}]}]}",
+  "seconds": 9.4
+ },
+ "WIN-2-1/second/632b2f39f362": {
+  "answer": "{\n  \"reason\": \"The requirement states that if something blocks the window with more than 100 N while the motor turns up, the motor must turn down within 100 ms. The input 'force' changed from 100 to 101 N.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"up\"\n  }\n}",
+  "seconds": 9.4
+ },
+ "WIN-2-2/second/632b2f39f362": {
+  "answer": "{\n  \"reason\": \"The requirement states that if something blocks the window with more than 100 N while the motor turns up, the motor must turn down within 100 ms. The input 'force' changed from 100 to 101 N.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"up\"\n  }\n}",
+  "seconds": 8.1
+ },
+ "WIN-3/write/0/462b7120ff5b": {
+  "answer": "{\"cases\": [{\"title\": \"Motor turns down for 1 s, stops after 1.5 s\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 1500, \"expect\": {\"motor\": \"down\"}}, {\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 1500, \"expect\": {\"motor\": \"stop\"}}]}, {\"title\": \"Motor turns down for 1 s, stops after 900 ms\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 900, \"expect\": {\"motor\": \"down\"}}, {\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 900, \"expect\": {\"motor\": \"stop\"}}]}]}",
+  "seconds": 15.8
+ },
+ "WIN-3-1/second/094580f85e67": {
+  "answer": "{\n  \"reason\": \"The child lock is set to 'on', which means the window is blocked. The requirement states that after the window is blocked, the motor must turn down for at least 1 second and stop after 1.5 seconds. Therefore, the motor should be set to 'down' after the child lock is set to 'on'.\",\n  \"step_1\": {\n    \"motor\": \"down\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 11.1
+ },
+ "WIN-3-2/second/cf48700715ff": {
+  "answer": "{\n  \"reason\": \"The child_lock input was set to 'on', which means the window is blocked. The requirement states that after the window is blocked, the motor must turn down for at least 1 second and stop after 1.5 seconds. Therefore, the motor should be set to 'down' after the child_lock input is set.\",\n  \"step_1\": {\n    \"motor\": \"down\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 9.8
+ },
+ "WIN-4/write/0/926a0bdc4408": {
+  "answer": "{\"cases\": [{\"title\": \"Child lock on, button pressed, no motor\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}, {\"set\": {\"button\": \"up\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}, {\"set\": {\"button\": \"down\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}]}, {\"title\": \"Child lock on, button pressed, no motor\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}, {\"set\": {\"button\": \"up\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}, {\"set\": {\"button\": \"down\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}]}]}",
+  "seconds": 20.1
+ },
+ "WIN-4/write/1/5c6028571d14": {
+  "answer": "{\"cases\": [{\"title\": \"Child lock on, button pressed, motor up\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"up\"}}, {\"set\": {\"button\": \"up\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"up\"}}]}, {\"title\": \"Child lock on, button pressed, motor down\", \"steps\": [{\"set\": {\"child_lock\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"down\"}}, {\"set\": {\"button\": \"down\"}, \"wait_ms\": 500, \"expect\": {\"motor\": \"down\"}}]}]}",
+  "seconds": 17.8
+ },
+ "WIN-4-1/second/88c1981ab254": {
+  "answer": "{\n  \"reason\": \"The child lock is on, so the button should not start the motor.\",\n  \"step_1\": {\"motor\": \"stop\"},\n  \"step_2\": {\"motor\": \"stop\"},\n  \"step_3\": {\"motor\": \"stop\"}\n}",
+  "seconds": 9.3
+ },
+ "WIN-4-2/second/c9aa3317244c": {
+  "answer": "{\n  \"reason\": \"The child lock is set to 'on', so the button should not start the motor.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 7.2
+ },
+ "WIN-4-3/second/736f0aa7e633": {
+  "answer": "{\n  \"reason\": \"The child lock is set to 'on', so the button should not start the motor.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 6.8
+ },
+ "WIN-5/write/0/4cab4f635b4a": {
+  "answer": "{\"cases\": [{\"title\": \"Motor stops after 50 ms\", \"steps\": [{\"set\": {\"ignition\": \"off\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"stop\"}}]}, {\"title\": \"Motor continues after 50 ms\", \"steps\": [{\"set\": {\"ignition\": \"off\"}, \"wait_ms\": 50, \"expect\": {\"motor\": \"up\"}}]}]}",
+  "seconds": 9.2
+ },
+ "WIN-5-1/second/83a04ea1fa4d": {
+  "answer": "{\n  \"reason\": \"The ignition went off, so the motor must stop.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 4.9
+ },
+ "WIN-5-2/second/83a04ea1fa4d": {
+  "answer": "{\n  \"reason\": \"The ignition went off, which is the input that changed.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 3.7
+ },
+ "WIN-6/write/0/07e52663290d": {
+  "answer": "{\"cases\": [{\"title\": \"Motor does not turn up when window is closed\", \"steps\": [{\"set\": {\"position\": 100}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}, {\"set\": {\"position\": 100}, \"wait_ms\": 500, \"expect\": {\"motor\": \"stop\"}}]}]}",
+  "seconds": 8.2
+ },
+ "WIN-6/write/1/9d9d73283937": {
+  "answer": "{\"cases\": [{\"title\": \"Motor turns up when window is closed\", \"steps\": [{\"set\": {\"position\": 100}, \"wait_ms\": 500, \"expect\": {\"motor\": \"up\"}}, {\"set\": {}, \"wait_ms\": 500, \"expect\": {\"motor\": \"up\"}}]}]}",
+  "seconds": 9.3
+ },
+ "WIN-6-1/second/deace1f876a5": {
+  "answer": "{\n  \"reason\": \"The requirement states that when the window is closed, the motor should not turn up any more. Since the window is at 100% position, the motor should stop turning up.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 8.7
+ },
+ "WIN-6-2/second/deace1f876a5": {
+  "answer": "{\n  \"reason\": \"The requirement states that when the window is closed, the motor should not turn up any more. Since the window is at 100% position, the motor should stop turning up.\",\n  \"step_1\": {\n    \"motor\": \"stop\"\n  },\n  \"step_2\": {\n    \"motor\": \"stop\"\n  }\n}",
+  "seconds": 7.3
+ },
+ "LIM-1/write/0/a1d0a5fc2fdf": {
+  "answer": "{\"cases\": [{\"title\": \"Limiter active, speed 250 km/h, limiting on\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 250, \"set_speed\": 250}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}]}, {\"title\": \"Limiter active, speed 200 km/h, limiting off\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 200, \"set_speed\": 200}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]},{\"title\": \"Limiter active, speed 100 km/h, limiting on\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 100, \"set_speed\": 100}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}]},{\"title\": \"Limiter active, speed 0 km/h, limiting off\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 0, \"set_speed\": 0}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]},{\"title\": \"Limiter active, speed 250 km/h, limiting off\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 250, \"set_speed\": 250}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]},{\"title\": \"Limiter active, speed 100 km/h, limiting on\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}, {\"set\": {\"speed\": 100, \"set_speed\": 100}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}]}]}",
+  "seconds": 61.5
+ },
+ "LIM-1-1/second/3c38dd68b088": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is faster than the set speed.\",\n  \"step_1\": {\n    \"limiting\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 10.8
+ },
+ "LIM-1-2/second/f5da35347792": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is faster than the set speed.\",\n  \"step_1\": {\n    \"limiting\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 7.5
+ },
+ "LIM-1-3/second/96ee8a957f82": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is faster than the set speed.\",\n  \"step_1\": {\n    \"limiting\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 7.2
+ },
+ "LIM-1-4/second/e04de46d0c92": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is faster than the set speed.\",\n  \"step_1\": {\n    \"limiting\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 7.1
+ },
+ "LIM-1-5/second/3c38dd68b088": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is faster than the set speed.\",\n  \"step_1\": {\n    \"limiting\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 7.0
+ },
+ "LIM-2/write/0/ac4575bfe0a0": {
+  "answer": "{\"cases\": [{\"title\": \"limiter not active, limiting off\", \"steps\": [{\"set\": {\"active\": \"off\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}]}",
+  "seconds": 8.8
+ },
+ "LIM-2/write/1/ca6f1e2882f8": {
+  "answer": "{\"cases\": [{\"title\": \"limiter not active, limiting off (missing reason)\", \"steps\": [{\"set\": {}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}, {\"title\": \"limiter not active, warning on (missing reason)\", \"steps\": [{\"set\": {}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\", \"warning\": \"on\"}}, {\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\", \"warning\": \"on\"}}]}]}",
+  "seconds": 19.9
+ },
+ "LIM-2/write/2/0ab40f1a5a5b": {
+  "answer": "{\"cases\": [{\"title\": \"limiter not active, warning off\", \"steps\": [{\"set\": {}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}, {\"set\": {\"active\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]}]}",
+  "seconds": 12.4
+ },
+ "LIM-2-1/second/bd1a7e552521": {
+  "answer": "{\n  \"reason\": \"The limiter is not active, so limiting should be off.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\"\n  }\n}",
+  "seconds": 8.2
+ },
+ "LIM-2-2/second/fa0bc38ac138": {
+  "answer": "{\n  \"reason\": \"The limiter is not active, so limiting should be off.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  }\n}",
+  "seconds": 8.2
+ },
+ "LIM-2-3/second/fa0bc38ac138": {
+  "answer": "{\n  \"reason\": \"The limiter is not active, so limiting should be off.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  }\n}",
+  "seconds": 7.5
+ },
+ "LIM-3/write/0/61efc3e6a309": {
+  "answer": "{\"cases\": [{\"title\": \"Driver presses pedal 95%, limiting goes off\", \"steps\": [{\"set\": {\"pedal\": 95}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"pedal\": 96}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}, {\"title\": \"Driver presses pedal 96%, limiting stays on\", \"steps\": [{\"set\": {\"pedal\": 95}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"pedal\": 96}, \"wait_ms\": 500, \"expect\": {\"limiting\": \"off\"}}]}]}",
+  "seconds": 18.4
+ },
+ "LIM-3/write/1/0add2ed24a14": {
+  "answer": "{\"cases\": [{\"title\": \"Driver presses pedal 95%, limiting stays on\", \"steps\": [{\"set\": {\"pedal\": 95}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"pedal\": 95}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"on\"}}]}, {\"title\": \"Driver presses pedal 96%, warning goes off\", \"steps\": [{\"set\": {\"pedal\": 95}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"pedal\": 96}, \"wait_ms\": 200, \"expect\": {\"warning\": \"off\"}}]}]}",
+  "seconds": 21.1
+ },
+ "LIM-3-1/second/b3638b0e23be": {
+  "answer": "{\n  \"reason\": \"The driver pressed the pedal more than 95%, which overrules the limiter.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\"\n  }\n}",
+  "seconds": 9.4
+ },
+ "LIM-3-2/second/e8f69be81bfa": {
+  "answer": "{\n  \"reason\": \"The driver pressed the pedal more than 95%, which overrules the limiter.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\"\n  }\n}",
+  "seconds": 8.8
+ },
+ "LIM-3-3/second/a3680db1ddd0": {
+  "answer": "{\n  \"reason\": \"The driver pressed the pedal more than 95%, which overrules the limiter.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\"\n  }\n}",
+  "seconds": 7.4
+ },
+ "LIM-3-4/second/ee1fda45f6f2": {
+  "answer": "{\n  \"reason\": \"The driver pressed the pedal more than 95%, which overrules the limiter.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"warning\": \"off\"\n  }\n}",
+  "seconds": 7.6
+ },
+ "LIM-4/write/0/f3c9b3c3d40f": {
+  "answer": "{\"cases\": [{\"title\": \"Active limiter, speed 101 km/h, 2500 ms\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}, {\"set\": {\"speed\": 101}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]}, {\"title\": \"Active limiter, speed 100 km/h, 1800 ms\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]}]}",
+  "seconds": 24.1
+ },
+ "LIM-4/write/1/d487cecab5b4": {
+  "answer": "{\"cases\": [{\"title\": \"Active limiter, speed 100 km/h, 2500 ms\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]}, {\"title\": \"Active limiter, speed 100 km/h, 1800 ms\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]}, {\"title\": \"Active limiter, speed 100 km/h, 2500 ms, different output\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]},{\"title\": \"Active limiter, speed 100 km/h, 1800 ms, different output\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"off\", \"warning\": \"off\"}}]},{\"title\": \"Active limiter, speed 100 km/h, 2500 ms, different output\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 2500, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}]},{\"title\": \"Active limiter, speed 100 km/h, 1800 ms, different output\", \"steps\": [{\"set\": {\"active\": \"on\"}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}, {\"set\": {\"speed\": 100}, \"wait_ms\": 1800, \"expect\": {\"limiting\": \"on\", \"warning\": \"on\"}}]}]}",
+  "seconds": 77.8
+ },
+ "LIM-4-1/second/39c943e0fb05": {
+  "answer": "{\n  \"reason\": \"The limiter is active, and the car is 1 km/h faster than the set speed for 2.5 s, which is more than 2 s, so the warning must come on.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 13.7
+ },
+ "LIM-4-2/second/b95b9bbb630b": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 12.4
+ },
+ "LIM-4-3/second/3181451eb1f7": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s, which meets the requirement.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 12.9
+ },
+ "LIM-4-4/second/3181451eb1f7": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s, which meets the requirement.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 10.6
+ },
+ "LIM-4-5/second/b95b9bbb630b": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 11.0
+ },
+ "LIM-4-6/second/3181451eb1f7": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s, which meets the requirement.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"on\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 11.7
+ },
+ "LIM-4-7/second/b95b9bbb630b": {
+  "answer": "{\n  \"reason\": \"The limiter is active and the car is more than 10 km/h faster than the set speed for longer than 2 s.\",\n  \"step_1\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\",\n    \"warning\": \"on\"\n  }\n}",
+  "seconds": 11.8
+ },
+ "LIM-5/write/0/d79264a18c58": {
+  "answer": "{\"cases\": [{\"title\": \"29 km/h, limiting stays off\", \"steps\": [{\"set\": {\"set_speed\": 29}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"set_speed\": 29}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}, {\"title\": \"30 km/h, limiting goes on\", \"steps\": [{\"set\": {\"set_speed\": 30}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {\"set_speed\": 30}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}]}",
+  "seconds": 18.6
+ },
+ "LIM-5/write/1/3f50b612ce76": {
+  "answer": "{\"cases\": [{\"title\": \"29 km/h, limiting goes on\", \"steps\": [{\"set\": {\"set_speed\": 29}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}, {\"title\": \"30 km/h, warning stays off\", \"steps\": [{\"set\": {\"set_speed\": 30}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {}, \"wait_ms\": 200, \"expect\": {\"warning\": \"off\"}}]}]}",
+  "seconds": 19.4
+ },
+ "LIM-5/write/2/8bf0c1ce806c": {
+  "answer": "{\"cases\": [{\"title\": \"29 km/h, limiting stays off\", \"steps\": [{\"set\": {\"set_speed\": 29}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}]}, {\"title\": \"30 km/h, warning stays off\", \"steps\": [{\"set\": {\"set_speed\": 30}, \"wait_ms\": 200, \"expect\": {\"limiting\": \"off\"}}, {\"set\": {}, \"wait_ms\": 200, \"expect\": {\"warning\": \"off\"}}]}]}",
+  "seconds": 19.3
+ },
+ "LIM-5-1/second/d3e3d57cd861": {
+  "answer": "{\n  \"reason\": \"The set_speed input changed from 29 to 0.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\"\n  }\n}",
+  "seconds": 8.2
+ },
+ "LIM-5-2/second/6ef65f013a34": {
+  "answer": "{\n  \"reason\": \"The set_speed input was changed to 30, which is below the allowed speed of 30 km/h. The requirement states that limiting must stay off when the set speed is below 30 km/h.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"limiting\": \"off\"\n  }\n}",
+  "seconds": 11.5
+ },
+ "LIM-5-3/second/5f52807e6d82": {
+  "answer": "{\n  \"reason\": \"The set_speed input was changed to 30, which is below the allowed speed of 30 km/h. The requirement states that limiting should be off when the set speed is below 30 km/h.\",\n  \"step_1\": {\n    \"limiting\": \"off\"\n  },\n  \"step_2\": {\n    \"warning\": \"off\"\n  }\n}",
+  "seconds": 11.2
+ },
+ "PMP-1/write/0/a67d0826d572": {
+  "answer": "{\"cases\": [{\"title\": \"Pump runs with start switch on and rate 0 ml/h\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}, {\"set\": {\"rate\": 0}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}, {\"title\": \"Pump stays off with start switch on and rate 1 ml/h\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 100, \"expect\": {\"pump\": \"off\"}}, {\"set\": {\"rate\": 1}, \"wait_ms\": 100, \"expect\": {\"pump\": \"off\"}}]}, {\"title\": \"Pump runs with start switch on and rate 500 ml/h\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}, {\"set\": {\"rate\": 500}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}, {\"title\": \"Pump stays off with start switch on and rate 501 ml/h\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 100, \"expect\": {\"pump\": \"off\"}}, {\"set\": {\"rate\": 501}, \"wait_ms\": 100, \"expect\": {\"pump\": \"off\"}}]}]}",
+  "seconds": 41.2
+ },
+ "PMP-1-1/second/371a6c66bbf1": {
+  "answer": "{\n  \"reason\": \"The start switch is set to 'on', and the rate is set to 0 ml/h, which is within the allowed range of 1 to 500 ml/h. The requirement states that with the start switch on and a rate from 1 to 500 ml/h, the pump must run within 100 ms. Therefore, the pump should run.\",\n  \"step_1\": {\n    \"pump\": \"on\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 18.1
+ },
+ "PMP-1-2/second/bd7464e77ad0": {
+  "answer": "{\n  \"reason\": \"The start switch is set to 'on', and the rate is set to 1 ml/h. The requirement states that with the start switch on and a rate from 1 to 500 ml/h, the pump must run within 100 ms. Therefore, the pump should run.\",\n  \"step_1\": {\n    \"pump\": \"on\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 12.4
+ },
+ "PMP-1-3/second/1f698464ecc6": {
+  "answer": "{\n  \"reason\": \"The start switch is set to 'on', and the rate is set to 500 ml/h, which is within the range of 1 to 500 ml/h. The requirement states that with the start switch on and a rate from 1 to 500 ml/h, the pump must run within 100 ms.\",\n  \"step_1\": {\n    \"pump\": \"on\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 13.6
+ },
+ "PMP-1-4/second/c09970270ca9": {
+  "answer": "{\n  \"reason\": \"The pump is set to run at a rate of 501 ml/h, which is above the minimum rate of 1 ml/h required for the pump to run within 100 ms. Therefore, the pump should be on.\",\n  \"step_1\": {\n    \"pump\": \"on\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 11.3
+ },
+ "PMP-2/write/0/d2d271e6e6e4": {
+  "answer": "{\"cases\": [{\"title\": \"Pressure 800 mbar, pump stops, alarm high after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 800}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {\"pressure\": 800}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"Pressure 801 mbar, pump stops, alarm high after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 801}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {\"pressure\": 801}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}]}",
+  "seconds": 24.8
+ },
+ "PMP-2/write/1/4c8180501d17": {
+  "answer": "{\"cases\": [{\"title\": \"Pressure 800 mbar, pump stops, alarm high after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 800}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"Pressure 801 mbar, pump stops, alarm high after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 801}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"Pressure 800 mbar, pump stops, alarm low after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 800}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}]}, {\"title\": \"Pressure 801 mbar, pump stops, alarm low after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 801}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}]}]}",
+  "seconds": 51.0
+ },
+ "PMP-2/write/2/a2db1c257377": {
+  "answer": "{\"cases\": [{\"title\": \"Pressure 800 mbar, pump stops, alarm high after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 800}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"Pressure 801 mbar, pump stops, alarm low after 700 ms\", \"steps\": [{\"set\": {\"pressure\": 801}, \"wait_ms\": 500, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}, {\"set\": {}, \"wait_ms\": 700, \"expect\": {\"pump\": \"off\", \"alarm\": \"low\"}}]}]}",
+  "seconds": 27.3
+ },
+ "PMP-2-1/second/4c78ab635c9b": {
+  "answer": "{\n  \"reason\": \"The pressure is above 800 mbar for longer than 500 ms, which triggers the pump to stop and the alarm to be high.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  },\n  \"step_2\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 11.5
+ },
+ "PMP-2-2/second/0d63cd9e0f68": {
+  "answer": "{\n  \"reason\": \"The pressure is above 800 mbar for longer than 500 ms, which triggers the pump to stop and the alarm to be high.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  },\n  \"step_2\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 9.6
+ },
+ "PMP-2-3/second/4c78ab635c9b": {
+  "answer": "{\n  \"reason\": \"The pressure is above 800 mbar for longer than 500 ms, which triggers the pump to stop and the alarm to be high.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  },\n  \"step_2\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 9.8
+ },
+ "PMP-2-4/second/0d63cd9e0f68": {
+  "answer": "{\n  \"reason\": \"The pressure is above 800 mbar for longer than 500 ms, which triggers the pump to stop and the alarm to be high.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  },\n  \"step_2\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 9.6
+ },
+ "PMP-3/write/0/8b3d893f2e18": {
+  "answer": "{\"cases\": [{\"title\": \"Air bubble in line, pump stops and alarm is high\", \"steps\": [{\"set\": {\"air\": \"yes\"}, \"wait_ms\": 50, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"Air bubble in line, pump does not stop and alarm is low\", \"steps\": [{\"set\": {\"air\": \"yes\"}, \"wait_ms\": 50, \"expect\": {\"pump\": \"on\", \"alarm\": \"low\"}}]}]}",
+  "seconds": 11.9
+ },
+ "PMP-3-1/second/927f972c78cd": {
+  "answer": "{\n  \"reason\": \"The requirement states that if there is air in the line, the pump must stop and the alarm must be high within 50 ms.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 8.0
+ },
+ "PMP-3-2/second/927f972c78cd": {
+  "answer": "{\n  \"reason\": \"The requirement states that if there is air in the line, the pump must stop and the alarm must be high within 50 ms.\",\n  \"step_1\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 6.3
+ },
+ "PMP-4/write/0/7b86f3efcfba": {
+  "answer": "{\"cases\": [{\"title\": \"Battery 19, alarm low, pump on\", \"steps\": [{\"set\": {\"battery\": 19}, \"wait_ms\": 100, \"expect\": {\"alarm\": \"low\"}}, {\"set\": {\"battery\": 19}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}, {\"title\": \"Battery 20, alarm low, pump on\", \"steps\": [{\"set\": {\"battery\": 20}, \"wait_ms\": 100, \"expect\": {\"alarm\": \"low\"}}, {\"set\": {\"battery\": 20}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}]}",
+  "seconds": 18.2
+ },
+ "PMP-4/write/1/9c7c90f16f3c": {
+  "answer": "{\"cases\": [{\"title\": \"Battery 19, alarm low, pump on\", \"steps\": [{\"set\": {\"battery\": 19}, \"wait_ms\": 100, \"expect\": {\"alarm\": \"low\"}}, {\"set\": {}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}, {\"title\": \"Battery 20, alarm high, pump on\", \"steps\": [{\"set\": {\"battery\": 20}, \"wait_ms\": 100, \"expect\": {\"alarm\": \"high\"}}, {\"set\": {}, \"wait_ms\": 100, \"expect\": {\"pump\": \"on\"}}]}]}",
+  "seconds": 20.2
+ },
+ "PMP-4-1/second/60614491ef5a": {
+  "answer": "{\n  \"reason\": \"The battery level is below 20%, so the alarm should be set to low.\",\n  \"step_1\": {\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 18.4
+ },
+ "PMP-4-2/second/7b89708fe027": {
+  "answer": "{\n  \"reason\": \"The battery level is set to 20, which is below 20%, triggering the alarm to be set to 'low'. The pump continues to run as the requirement states.\",\n  \"step_1\": {\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 8.0
+ },
+ "PMP-4-3/second/7b89708fe027": {
+  "answer": "{\n  \"reason\": \"The battery level is set to 20, which is below 20%, triggering the alarm to be set to 'low'. The pump remains 'on' as the requirement states that the pump should keep running if the battery is below 20%.\",\n  \"step_1\": {\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\"\n  }\n}",
+  "seconds": 8.1
+ },
+ "PMP-5/write/0/5b2689953626": {
+  "answer": "{\"cases\": [{\"title\": \"High alarm, pump stays off, alarm stays high\", \"steps\": [{\"set\": {\"start\": \"off\"}, \"wait_ms\": 200, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}, {\"set\": {\"start\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}, {\"title\": \"High alarm, pump turns on, alarm goes low\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 200, \"expect\": {\"pump\": \"on\", \"alarm\": \"high\"}}, {\"set\": {\"start\": \"off\"}, \"wait_ms\": 200, \"expect\": {\"pump\": \"off\", \"alarm\": \"high\"}}]}]}",
+  "seconds": 24.3
+ },
+ "PMP-5-1/second/0e8c5a6bf935": {
+  "answer": "{\n  \"reason\": \"The start switch was set to 'on'.\",\n  \"step_1\": {\n    \"pump\": \"on\",\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"pump\": \"on\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 7.3
+ },
+ "PMP-5-2/second/55b63b211ab1": {
+  "answer": "{\n  \"reason\": \"The start switch was turned off.\",\n  \"step_1\": {\n    \"pump\": \"on\",\n    \"alarm\": \"high\"\n  },\n  \"step_2\": {\n    \"pump\": \"off\",\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 7.0
+ },
+ "PMP-6/write/0/848104886b21": {
+  "answer": "{\"cases\": [{\"title\": \"Low and high alarms at the same time\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"alarm\": \"low\"}}, {\"set\": {\"start\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"alarm\": \"high\"}}]}, {\"title\": \"No alarms at all\", \"steps\": [{\"set\": {\"start\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"alarm\": \"none\"}}, {\"set\": {\"start\": \"on\"}, \"wait_ms\": 500, \"expect\": {\"alarm\": \"none\"}}]}]}",
+  "seconds": 13.6
+ },
+ "PMP-6-1/second/63c795904f73": {
+  "answer": "{\n  \"reason\": \"The start input changed from 'on' to 'off'.\",\n  \"step_1\": {\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 6.5
+ },
+ "PMP-6-2/second/63c795904f73": {
+  "answer": "{\n  \"reason\": \"The start input changed from 'on' to 'off'.\",\n  \"step_1\": {\n    \"alarm\": \"low\"\n  },\n  \"step_2\": {\n    \"alarm\": \"high\"\n  }\n}",
+  "seconds": 5.3
+ }
+}

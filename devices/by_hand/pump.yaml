@@ -1,0 +1,24 @@
+PMP-1:
+  - {title: Smallest and largest rate, steps: [{set: {start: "on", rate: 1}, wait_ms: 100, expect: {pump: "on"}}, {set: {rate: 500}, wait_ms: 100, expect: {pump: "on"}}]}
+  - {title: Rate 0, steps: [{set: {start: "on", rate: 0}, wait_ms: 500, expect: {pump: "off"}}]}
+  - {title: Rate 501, steps: [{set: {start: "on", rate: 501}, wait_ms: 500, expect: {pump: "off"}}]}
+PMP-2:
+  - title: 801 mbar
+    steps:
+      - {set: {start: "on"}, wait_ms: 200, expect: {pump: "on", alarm: none}}
+      - {set: {pressure: 801}, wait_ms: 500, expect: {pump: "on", alarm: none}}
+      - {set: {}, wait_ms: 200, expect: {pump: "off", alarm: high}}
+  - {title: 800 mbar is allowed, steps: [{set: {start: "on", pressure: 800}, wait_ms: 2000, expect: {pump: "on", alarm: none}}]}
+PMP-3:
+  - {title: Air bubble, steps: [{set: {start: "on"}, wait_ms: 200, expect: {pump: "on"}}, {set: {air: "yes"}, wait_ms: 50, expect: {pump: "off", alarm: high}}]}
+PMP-4:
+  - {title: Battery 19 %, steps: [{set: {start: "on", battery: 19}, wait_ms: 100, expect: {pump: "on", alarm: low}}]}
+  - {title: Battery 20 %, steps: [{set: {start: "on", battery: 20}, wait_ms: 500, expect: {alarm: none}}]}
+PMP-5:
+  - title: Alarm stays until start is off
+    steps:
+      - {set: {start: "on", air: "yes"}, wait_ms: 200, expect: {alarm: high}}
+      - {set: {air: "no"}, wait_ms: 1000, expect: {pump: "off", alarm: high}}
+      - {set: {start: "off"}, wait_ms: 100, expect: {alarm: none}}
+PMP-6:
+  - {title: Low battery and then air, steps: [{set: {start: "on", battery: 10}, wait_ms: 200, expect: {alarm: low}}, {set: {air: "yes"}, wait_ms: 200, expect: {alarm: high}}]}

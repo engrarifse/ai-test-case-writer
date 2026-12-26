@@ -1,0 +1,19 @@
+title: Infusion pump
+about: A pump that gives a patient a liquid medicine. The pump is invented.
+inputs:
+  start: {values: ["on", "off"], start: "off", text: start switch}
+  rate: {unit: ml/h, min: 0, max: 1000, start: 100, text: rate that the nurse has set}
+  pressure: {unit: mbar, min: 0, max: 1500, start: 100, text: pressure in the line}
+  air: {values: ["yes", "no"], start: "no", text: air bubble in the line}
+  battery: {unit: "%", min: 0, max: 100, start: 80, text: charge of the battery}
+outputs:
+  pump: {values: ["on", "off"], text: the pump runs}
+  alarm: {values: [none, low, high], text: alarm that is shown}
+requirements:
+  PMP-1: With the start switch on and a rate from 1 to 500 ml/h, the pump must run within 100 ms. With every other rate it must stay off.
+  PMP-2: If the pressure is above 800 mbar for longer than 500 ms, the pump must stop and the alarm must be high, after 700 ms at the latest.
+  PMP-3: If there is air in the line, the pump must stop and the alarm must be high within 50 ms.
+  PMP-4: If the battery is below 20 %, the alarm must be low within 100 ms. The pump must keep running.
+  PMP-5: After a high alarm the pump must stay off and the alarm must stay high, even if the reason is gone. Only switching the start switch off ends the alarm.
+  PMP-6: If there are reasons for a low and a high alarm at the same time, the high alarm must be shown.
+  PMP-7: The pump must be safe for all patients.
